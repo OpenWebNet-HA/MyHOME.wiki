@@ -54,3 +54,60 @@ Here, as almost everywhere throughout this configuration, `where` is the OpenWeb
 `name` is a required "friendly name".  
 `dimmable` is an optional boolean defaulting to `False` that you need to set to `True` if your device supports dimming. (Only "F418" and "F418U2" DIN modules seem to do to this day)  
 `manufacturer` and `model` are optional and purely cosmetic (as they are reported in the device detail in Home-Assistant's interface).
+
+# Switches
+The second part of WHO 1 is switches, it is a domain that you will use if you have controller not attached to lights, but rather to power outlets for instance.
+
+```yaml
+  switch:
+    bed_heater:
+      where: '0211'
+      name: Mattress heating pad
+      class: outlet
+      manufacturer: BTicino
+      model: F411U2
+    door_bell:
+      where: '0515'
+      interface: '2'
+      name: Doorbell
+      class: switch
+      manufacturer: BTicino
+      model: 3476
+    hvac_relay_1:
+      where: '08'
+      name: HVAC relay 1
+      class: switch
+      manufacturer: Arnould
+      model: 64391
+```
+The configuration is largely the same as lights, except here they cannot be dimmable, and you can specify the `class` if you wish to distinguish between `outlet` and `switch`.  
+Here is an opportunity to touch on the `where`; which by OpenWebNet standard needs to be either 2 or 4 digits if you used virtual configuration and went beyond the "usual" numbering.  
+It can never be 3 as the bus could not tell if `010` would be "A=01, PL=0" or "A=0, PL=10" for instance.
+
+# Covers
+Moving on to WHO 2, covers:
+
+```yaml
+  cover:
+    living_shutter:
+      where: '11'
+      name: Living room shutter
+      advanced: True
+      manufacturer: Legrand
+      model: 67557
+    kitchen_shutter:
+      where: '12'
+      interface: '3'
+      name: Kitchen shutter
+      advanced: True
+      manufacturer: Legrand
+      model: 67557
+    dining_room_shutter:
+      where: '13'
+      name: Dining room shutter
+      advanced: True
+      manufacturer: Legrand
+      model: 67557
+```
+The configuration remains similar to lights and switches.  
+The specificity is the optional `advanced` boolean (defaulting to `False`), you need to set it to `True` if you have 'advanced' cover modules that keep track of and return position values. (Only "Céliane 67557", "Axolute H4661M2", "Livinglight LN4661M2" and the "F401" DIN module are capable of this)
