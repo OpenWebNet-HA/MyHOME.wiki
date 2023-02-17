@@ -39,7 +39,7 @@ The topmost item in the hierarchy (`f454` and `mh202` in the above example) is a
 It is absolutely **mandatory** and critical that you supply your gateway's correct MAC address, as this is what is used as an identifier and will link the devices in the config to your gateway in Home-Assistant.
 
 Each platform (`light`, `cover`, `climate`, etc...) then follows a similar structure detailed below.  
-A somewhat complete sample config can be found [here](Sample-config-(v0.9-and-up))
+A somewhat complete sample config can be found [here](Sample-config)
 
 # Devices structure
 
