@@ -67,34 +67,12 @@ First, the `<configuration_identifier>`, is a string representing the device, to
 For clarity, the configuration details and examples for each platform have been separated on different pages:
 * [Lights configuration](Lights-configuration)
 * [Switches configuration](Switches-configuration)
+* [Covers configuration](Covers-configuration)
+* [Binary sensors configuration](Binary-sensors-configuration)
+* [Climate configuration](Climate-configuration)
+* [Sensors configuration](Sensors-configuration)
 
-# Covers
-Moving on to WHO 2, covers:
 
-```yaml
-  cover:
-    living_shutter:
-      where: '11'
-      name: Living room shutter
-      advanced: True
-      manufacturer: Legrand
-      model: 67557
-    kitchen_shutter:
-      where: '12'
-      interface: '03'
-      name: Kitchen shutter
-      advanced: True
-      manufacturer: Legrand
-      model: 67557
-    dining_room_shutter:
-      where: '13'
-      name: Dining room shutter
-      advanced: True
-      manufacturer: Legrand
-      model: 67557
-```
-The configuration remains similar to lights and switches.  
-The specificity is the optional `advanced` boolean (defaulting to `False`), you need to set it to `True` if you have 'advanced' cover modules that keep track of and return position values. (Only "Céliane 67557", "Axolute H4661M2", "Livinglight LN4661M2" and the "F401" DIN module are capable of this)
 
 # Binary sensors
 Dry contacts and IR sensors are part of WHO 25
