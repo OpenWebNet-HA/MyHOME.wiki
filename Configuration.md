@@ -72,57 +72,6 @@ For clarity, the configuration details and examples for each platform have been 
 * [Climate configuration](Climate-configuration)
 * [Sensors configuration](Sensors-configuration)
 
-
-
-# Binary sensors
-Dry contacts and IR sensors are part of WHO 25
-
-```yaml
-  binary_sensor:
-    garage_door:
-      where: '31'
-      name: Garage door
-      class: garage_door
-      manufacturer: BTicino
-      model: 3477
-```
-`where` for these is one of a few special cases, as per specification, they are always "3" followed by the sensor number assigned "[1-201]".  
-`class` allows you to specify any supported Home-Assistant binary sensor `device_class`, this will affect the way the device is presented in the interface.
-
-## Motion sensors
-The "motion" part of the light and motion sensors on WHO 1 are available if the sensor is configured in "scenario" mode. You need to specify the `who`:
-
-```yaml
-  binary_sensor:
-    office_motion:
-      who: '1'
-      where: '0312'
-      name: Office
-      class: motion
-      manufacturer: Legrand
-      model: 048822
-```
-`where` is the OpenWebNet address of your device (the 'APL').  
-`who` must be "1" for these sensors.  
-`class` must be "motion" for these sensors.
-
-## Auxiliary sensors
-Auxiliary sensors from the alarm system can also be added, you just need to specify the `who`:  
-
-```yaml
-  binary_sensor:
-    motion_sensor:
-      where: '1'
-      who: '9'
-      name: Motion living room
-      class: motion
-      manufacturer: BTicino
-      model: L4610
-```
-`where` is the auxiliary sensor number "[0-9]".  
-`who` must be "9" in the case of Auxiliary sensors.  
-`class` allows you to specify any supported Home-Assistant binary sensor `device_class`, this will affect the way the device is presented in the interface.
-
 # Heating
 Climate entities are developed for WHO 4
 
