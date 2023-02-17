@@ -63,36 +63,6 @@ First, the `<configuration_identifier>`, is a string representing the device, to
 * `manufacturer` and `model` are optional and purely cosmetic (as they are reported in the device detail in Home-Assistant's interface).
 
 
-# Lights
-For clarity, the OpenWebNet elements of WHO 1 have been split in two domains, first and obvious one is lights:
-
-```yaml
-  light:
-    garage:
-      where: '01'
-      name: Garage
-      dimmable: False
-      manufacturer: Arnould
-      model: 64391
-    dining_room:
-      where: '17'
-      name: Dining room
-      dimmable: False
-      manufacturer: BTicino
-      model: F411U2
-    main_bedroom_1:
-      where: '23'
-      interface: '02'
-      name: Main bedroom
-      dimmable: True
-      manufacturer: BTicino
-      model: F418
-```
-Here, as almost everywhere throughout this configuration, `where` is the OpenWebNet address of your device (the 'APL').  
-`interface` is the optional Bus interface ID when you use a `F422` BUS-BUS Interface (such as the OpenWebNet message address would be `<where>#4#<interface>`)  
-`name` is a required "friendly name".  
-`dimmable` is an optional boolean defaulting to `False` that you need to set to `True` if your device supports dimming. (Only "F418" and "F418U2" DIN modules seem to do to this day)  
-`manufacturer` and `model` are optional and purely cosmetic (as they are reported in the device detail in Home-Assistant's interface).
 
 # Switches
 The second part of WHO 1 is switches, it is a domain that you will use if you have controller not attached to lights, but rather to power outlets for instance.
