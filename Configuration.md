@@ -62,36 +62,11 @@ First, the `<configuration_identifier>`, is a string representing the device, to
 * `name` is a required "friendly name", this is what will be used as the name of your device and derived entities in Home-Assistant
 * `manufacturer` and `model` are optional and purely cosmetic (as they are reported in the device detail in Home-Assistant's interface).
 
+# Platforms
 
-
-# Switches
-The second part of WHO 1 is switches, it is a domain that you will use if you have controller not attached to lights, but rather to power outlets for instance.
-
-```yaml
-  switch:
-    bed_heater:
-      where: '0211'
-      name: Mattress heating pad
-      class: outlet
-      manufacturer: BTicino
-      model: F411U2
-    door_bell:
-      where: '0515'
-      interface: '02'
-      name: Doorbell
-      class: switch
-      manufacturer: BTicino
-      model: 3476
-    hvac_relay_1:
-      where: '08'
-      name: HVAC relay 1
-      class: switch
-      manufacturer: Arnould
-      model: 64391
-```
-The configuration is largely the same as lights, except here they cannot be dimmable, and you can specify the `class` if you wish to distinguish between `outlet` and `switch`.  
-Here is an opportunity to touch on the `where`; which by OpenWebNet standard needs to be either 2 or 4 digits if you used virtual configuration and went beyond the "usual" numbering.  
-It can never be 3 as the bus could not tell if `010` would be "A=01, PL=0" or "A=0, PL=10" for instance.
+For clarity, the configuration details and examples for each platform have been separated on different pages:
+* [Lights configuration](Lights-configuration)
+* [Switches configuration](Switches-configuration)
 
 # Covers
 Moving on to WHO 2, covers:
