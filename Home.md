@@ -8,6 +8,9 @@ This integration connects your BTicino / Legrand MyHOME bus and OpenWebNet gatew
 
 ## 🚀 Quick Links
 
+### 🗺️ Project Roadmap & Milestones
+- **[Roadmap & Milestones](Roadmap)**: Strategic release plan from v2.0 through v2.4, architectural priorities, and Community Contributor Hall of Fame.
+
 ### 📜 Protocol Documentation & WHO Registry
 - **[OpenWebNet Protocol & WHO Specifications Archive](OpenWebNet-Protocol-&-WHO-Specifications)**: Complete reference of all official BTicino WHO codes, document versions, frame syntax, hardware profiles, and community cross-check call.
 
