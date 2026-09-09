@@ -95,3 +95,81 @@ service: myhome.send_message
 data:
   message: '*1*0*0##'
 ```
+
+## Native Bus Timers (Temporized Lights)
+
+When automating lights that should turn off automatically after a set duration (such as staircases, corridors, garages, or outdoor pathways), typical Home Assistant automations turn the light ON, wait using a `delay:` or timer helper, and then turn the light OFF.
+
+However, relying on Home Assistant software timers has significant drawbacks:
+- If Home Assistant restarts, reloads automations, or experiences network disruption while the timer is running, the turn-off command never reaches the bus and the light stays ON indefinitely.
+- Software delays consume Home Assistant event loop resources and state machine tasks.
+
+### The SCS Native Hardware Solution
+The BTicino / Legrand MyHOME bus features **actuator-level timers built directly into the lighting hardware (`WHO = 1`)**. When a timed ON command is dispatched, the actuator itself takes full custody of the countdown and switches off autonomously on the SCS bus—completely immune to Home Assistant restarts or network disconnects.
+
+#### 1. Standard Pre-set Timers (`WHAT` 11–18)
+OpenWebNet provides 8 native pre-set timer commands in `WHO = 1`:
+
+| `WHAT` Code | Duration | Frame Syntax | Typical Application |
+|:---:|:---:|:---|:---|
+| **18** | 0.5 seconds | `*1*18*<WHERE>##` | Door buzzer pulse, gate trigger, annunciator flash |
+| **17** | 30 seconds | `*1*17*<WHERE>##` | Entrance door, brief pathway courtesy light |
+| **11** | 1 minute | `*1*11*<WHERE>##` | Restroom, pantry, walk-through hallway |
+| **12** | 2 minutes | `*1*12*<WHERE>##` | Staircase, landing |
+| **13** | 3 minutes | `*1*13*<WHERE>##` | Garage entrance, porch light |
+| **14** | 4 minutes | `*1*14*<WHERE>##` | Cellar, storage room |
+| **15** | 5 minutes | `*1*15*<WHERE>##` | Garden walkway, basement |
+| **16** | 15 minutes | `*1*16*<WHERE>##` | Carport, attic, utility room |
+
+*Example*: Turn ON light `21` (Area 2, Point 1) for 5 minutes:
+```yaml
+service: myhome.send_message
+data:
+  message: '*1*15*21##'
+```
+
+#### 2. Custom Duration Timers (Dimension `2`)
+If you require an arbitrary duration not covered by the pre-set WHAT codes, OpenWebNet allows writing **Dimension 2** (`Time`) with hours, minutes, and seconds:
+
+```text
+*#1*<WHERE>*#2*<HOURS>*<MINUTES>*<SECONDS>##
+```
+- `<HOURS>`: `0` to `255`
+- `<MINUTES>`: `0` to `59`
+- `<SECONDS>`: `0` to `59`
+
+*Example*: Turn ON light `21` for exactly 20 minutes (`0` hours, `20` minutes, `0` seconds):
+```yaml
+service: myhome.send_message
+data:
+  message: '*#1*21*#2*0*20*0##'
+```
+
+*Example*: Turn ON light `34` for 45 seconds (`0` hours, `0` minutes, `45` seconds):
+```yaml
+service: myhome.send_message
+data:
+  message: '*#1*34*#2*0*0*45##'
+```
+
+### Automation Example: Motion-Triggered Staircase Light
+Here is an automation that turns ON a staircase light for 3 minutes on motion detection, delegating all timer management to the SCS bus:
+
+```yaml
+alias: "Staircase Light - 3 Min Native Timer"
+trigger:
+  - platform: state
+    entity_id: binary_sensor.staircase_motion
+    to: "on"
+action:
+  - service: myhome.send_message
+    data:
+      message: "*1*13*21##"
+mode: single
+```
+
+### Community Blueprint & Custom Component
+Community member **GianlucaCh** developed a dedicated custom component and blueprint that exposes a UI service `myhome_timer.turn_on_timed` to automatically resolve entity IDs to their bus addresses and dispatch native timers:
+- **GitHub Repository**: [GianlucaCh/Myhome-Timer](https://github.com/GianlucaCh/Myhome-Timer)
+- **Home Assistant Community Blueprint**: [MyHome Native Timer Blueprint](https://community.home-assistant.io/t/myhome-native-timer/1001479)
+

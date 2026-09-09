@@ -25,3 +25,11 @@ For the lights, the only variation compared to the generic device elements is th
       manufacturer: BTicino
       model: F418
 ```
+
+---
+
+### ⏱️ Native Bus Timers (Temporized Lights)
+MyHOME light actuators can run hardware timers directly on the SCS bus. Instead of keeping software delay timers active in Home Assistant (which risk leaving lights ON if Home Assistant restarts or reconnects), you can send native timed turn-on commands (`WHAT = 11..18` or `Dimension = 2`).
+
+See the complete guide and frame syntax in [Advanced Uses: Native Bus Timers](Advanced-uses#native-bus-timers-temporized-lights).
+
