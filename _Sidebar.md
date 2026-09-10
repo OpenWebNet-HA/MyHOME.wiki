@@ -1,5 +1,6 @@
-### Navigation
+﻿### Navigation
 - [Home](Home)
+- [Architecture & Anti-Drift](Architecture-&-Anti-Drift-Safeguards)
 - [Roadmap & Milestones](Roadmap)
 - [OpenWebNet Protocol & WHO Specifications](OpenWebNet-Protocol-&-WHO-Specifications)
 

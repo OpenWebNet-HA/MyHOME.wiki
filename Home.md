@@ -1,4 +1,4 @@
-# Welcome to the MyHOME Integration Wiki
+﻿# Welcome to the MyHOME Integration Wiki
 
 Welcome to the community documentation for the **MyHOME for Home Assistant** integration!
 
@@ -7,6 +7,9 @@ This integration connects your BTicino / Legrand MyHOME bus and OpenWebNet gatew
 ---
 
 ## 🚀 Quick Links
+
+### 🏗️ Architecture & Anti-Drift Safeguards
+- **[Architecture & Anti-Drift Safeguards](Architecture-&-Anti-Drift-Safeguards)**: How the decoupled `OWNd 2.0` protocol engine and `MyHOME v2.0` integration interact, and the 3-pillar sentinel architecture preventing protocol divergence.
 
 ### 🗺️ Project Roadmap & Milestones
 - **[Roadmap & Milestones](Roadmap)**: Strategic release plan from v2.0 through v2.4, architectural priorities, and Community Contributor Hall of Fame.
