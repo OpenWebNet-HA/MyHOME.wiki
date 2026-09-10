@@ -16,6 +16,8 @@ f454:
     [...]
   climate:
     [...]
+  alarm_control_panel:
+    [...]
   binary_sensor:
     [...]
   sensor:
@@ -29,6 +31,8 @@ mh202:
   cover:
     [...]
   climate:
+    [...]
+  alarm_control_panel:
     [...]
   binary_sensor:
     [...]
@@ -70,4 +74,5 @@ For clarity, the configuration details and examples for each platform have been 
 * [Covers configuration](Covers-configuration)
 * [Binary sensors configuration](Binary-sensors-configuration)
 * [Climate configuration](Climate-configuration)
+* [Alarm configuration](Alarm-configuration)
 * [Sensors configuration](Sensors-configuration)

@@ -58,6 +58,17 @@ f454:
       advanced: True
       manufacturer: Legrand
       model: 67557
+  alarm_control_panel:
+    central_alarm:
+      where: '0'
+      name: Central Alarm
+      manufacturer: BTicino
+      model: 3486
+    ground_floor_alarm:
+      where: '1'
+      name: Ground Floor Alarm
+      manufacturer: BTicino
+      model: 3485
   binary_sensor:
     garage_door:
       where: '31'

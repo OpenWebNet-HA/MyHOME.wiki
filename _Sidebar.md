@@ -1,4 +1,4 @@
-﻿### Navigation
+### Navigation
 - [Home](Home)
 - [Architecture & Anti-Drift](Architecture-&-Anti-Drift-Safeguards)
 - [Roadmap & Milestones](Roadmap)
@@ -12,6 +12,7 @@
 - [Climate](Climate-configuration)
 - [Sensors](Sensors-configuration)
 - [Binary Sensors](Binary-sensors-configuration)
+- [Alarm](Alarm-configuration)
 
 ### Advanced & Examples
 - [Advanced Uses](Advanced-uses)
