@@ -4,7 +4,7 @@
 - [Roadmap & Milestones](Roadmap)
 - [OpenWebNet Protocol & WHO Specifications](OpenWebNet-Protocol-&-WHO-Specifications)
 
-### Device Configuration (v1.x Stable)
+### Device Configuration (v0.9.x Stable)
 - [Configuration Guide](Configuration)
 - [Lights](Lights-configuration)
 - [Covers](Covers-configuration)
