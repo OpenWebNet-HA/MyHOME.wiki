@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Configuration Mode Notice (v0.9.x vs. v2.0)**:
+> - **Stable Release (v0.9.x)**: Uses the manual YAML configuration format described below in `/config/myhome.yaml`.
+> - **Next-Gen Beta (v2.0+)**: Configuration is **100% UI-first** directly via Home Assistant Config Flow and Options Flow with automatic device discovery. If you are testing the beta, please refer to the [**v2.0 Beta Documentation Hub**](v2.0-Beta-Documentation) and the [**In-Repo Subsystem Guides**](https://github.com/OpenWebNet-HA/MyHOME/tree/v2-phase1-architecture/docs/configuration).
+
 Once your gateway is integrated in Home-Assistant, you can start adding your different devices.  
 This configuration needs to take place in the `/config/myhome.yaml` file. (This means the file is in the same folder as your main Home-Assistant `configuration.yaml`)
 
