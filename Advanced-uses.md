@@ -55,6 +55,20 @@ event_data:
 All events have an attribute `message` containing the raw OpenWebNet message and an attribute `event` that can be either `on` or `off`.  
 Area events also have an attribute `area` containing the area ID (the 'A' of the 'APL'); and Group events have an attribute `group` containing the group ID (without the leading `#`).
 
+Example of synchronizing a Home Assistant Light Group when a physical group switch is pressed on the SCS bus:
+```yaml
+alias: "Sync MyHOME Group 1 Wall Switch"
+trigger:
+  - platform: event
+    event_type: myhome_group_light_event
+    event_data:
+      group: 1
+action:
+  - service: light.turn_{{ trigger.event.data.event }}
+    target:
+      entity_id: light.living_room_group
+```
+
 #### Automation (cover) events
 3 types of cover events exist:
 * `myhome_general_automation_event`

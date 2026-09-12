@@ -66,6 +66,9 @@ We invite community members, certified installers, and power users to review the
 In OpenWebNet, lighting actuators can be triggered individually (`WHERE=10`), by group (`WHERE=#1` through `#255`), by environment/room (`WHERE=room`), or generally across the whole plant (`WHERE=0`). 
 In ideal installations, actuators broadcast individual status frames (`*1*0*10##`, `*1*0*11##`) after executing a group or general command. However, on older gateways or specific actuator configurations, actuators do **not** emit individual status messages, leaving Home Assistant entities out of sync with the physical lights.
 
+> [!NOTE]
+> **Real-World Case Study (Issue #300)**: Installations utilizing DALI gateway interfaces (such as the **F429G**) often group ballasts into SCS groups (`WHERE = #1` .. `#255`) because F429G does not expose native DALI groups. While some modern gateways (such as the F461 in Issue #300) emit individual member status replies, older gateways do not. Currently, software-side grouping using Home Assistant native Light Groups (`light.group`) combined with `myhome_group_light_event` automations for physical wall switches is the officially recommended solution. See [Issue #300](https://github.com/OpenWebNet-HA/MyHOME/issues/300) and discussion below.
+
 #### Open Questions for the Community:
 1. **Group Mapping Definition**: Should group memberships be defined in `myhome.yaml` / UI Options (e.g. `groups: { 1: ["light.kitchen", "light.dining"] }`), or should Home Assistant trigger an asynchronous status sweep (`*#1*WHERE##`) whenever a group actuation is intercepted on the bus?
 2. **Priority**: For your installation, do you actively use physical MyHOME group/general buttons, and are your entity states desynchronizing today?
