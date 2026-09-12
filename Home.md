@@ -40,6 +40,9 @@ This integration connects your BTicino / Legrand MyHOME bus and OpenWebNet gatew
 - **[Sensors (Energy, Temperature, etc.)](Sensors-configuration)**
 - **[Binary Sensors (Dry Contacts, etc.)](Binary-sensors-configuration)**
 
+### 🔄 Migration & Transition Tools
+- **[Migrating from SDomotica to MyHOME](Migrating-from-SDomotica-to-MyHOME)**: Zero-touch migration guide and automated CLI tool to import existing SDomotica setups, preserving entity IDs, dashboards, automations, and history.
+
 ### 💡 Advanced Usage
 - **[Advanced Uses & Scenarios](Advanced-uses)**
 - **[Complete Sample Configuration](Sample-config)**

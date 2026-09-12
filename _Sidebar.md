@@ -22,7 +22,10 @@
 - [Lovelace Bus Monitor Card ↗](https://github.com/OpenWebNet-HA/MyHOME/blob/v2-phase1-architecture/docs/configuration/bus_monitor.md)
 - [Services Reference ↗](https://github.com/OpenWebNet-HA/MyHOME/blob/v2-phase1-architecture/docs/configuration/services.md)
 
+### Migration & Tools
+- [Migrating from SDomotica](Migrating-from-SDomotica-to-MyHOME)
+- [Legacy Configuration (< v0.9)](Legacy-configuration-(before-v0.9))
+
 ### Advanced & Examples
 - [Advanced Uses](Advanced-uses)
 - [Sample Configuration](Sample-config)
-- [Legacy Configuration (< v0.9)](Legacy-configuration-(before-v0.9))
