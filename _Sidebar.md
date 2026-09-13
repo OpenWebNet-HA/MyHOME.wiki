@@ -16,6 +16,7 @@
 
 ### 🧪 v2.0 Beta (Next-Gen)
 - [v2.0 Beta Documentation Hub](v2.0-Beta-Documentation)
+- [Gateway Identification](Gateway-Identification)
 - [Sound System / Media Player ↗](https://github.com/OpenWebNet-HA/MyHOME/blob/v2-phase1-architecture/docs/configuration/media_player.md)
 - [CEN & CEN+ Device Triggers ↗](https://github.com/OpenWebNet-HA/MyHOME/blob/v2-phase1-architecture/docs/configuration/cen_cenplus.md)
 - [Gateways & Connection Setup ↗](https://github.com/OpenWebNet-HA/MyHOME/blob/v2-phase1-architecture/docs/configuration/gateways.md)
