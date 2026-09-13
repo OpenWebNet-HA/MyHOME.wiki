@@ -40,6 +40,8 @@ Setting it to `energy` will provide the same energy entities but not the live po
 * `where` is the address of the sensor. You can add secondary temperature sensors (with 3 digits as per OpenWebNet documentation, ie `105` is the 1st 'secondary sensor' of the 5th zone) or main temperature sensor (with 1 or 2 digit being the Zone number).
 * `class` must be `temperature`. 
 
+> **v2 behaviour for secondary sensors (`where` ≥ 100):** these probes push their readings on the bus (e.g. a 3455 behind an L4577 radio interface reports every few seconds) and reject explicit polls. The entity therefore starts receive-only and only sends a request if no reading arrived within the last 5 minutes. Zone sensors (1- or 2-digit `where`) are polled as before. ([#308](https://github.com/OpenWebNet-HA/MyHOME/issues/308))
+
 ## Configuration example
 
 ```yaml

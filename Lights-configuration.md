@@ -28,6 +28,10 @@ For the lights, the only variation compared to the generic device elements is th
 
 ---
 
+### 🎨 Colour capabilities learned from the bus (v2)
+
+Discovered lights start as on/off and gain capabilities from the frames they report: brightness (dimension `1`), HSV colour (dimension `12`, → `hs`) and colour temperature (dimension `14`, → `color_temp`). Capabilities are **added, never removed**, so a DALI DT8 driver that reports both `12` and `14` ends up with `supported_color_modes: [hs, color_temp]` and its active `color_mode` follows the last frame. ([#307](https://github.com/OpenWebNet-HA/MyHOME/issues/307))
+
 ### ⏱️ Native Bus Timers (Temporized Lights)
 MyHOME light actuators can run hardware timers directly on the SCS bus. Instead of keeping software delay timers active in Home Assistant (which risk leaving lights ON if Home Assistant restarts or reconnects), you can send native timed turn-on commands (`WHAT = 11..18` or `Dimension = 2`).
 
