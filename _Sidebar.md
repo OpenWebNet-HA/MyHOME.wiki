@@ -1,3 +1,6 @@
+### Official Documentation
+- **[📖 Official Docs Site ↗](https://openwebnet-ha.github.io/MyHOME/)**
+
 ### Navigation
 - [Home](Home)
 - [Architecture & Anti-Drift](Architecture-&-Anti-Drift-Safeguards)

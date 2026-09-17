@@ -1,5 +1,10 @@
 # Welcome to the MyHOME Integration Wiki
 
+> [!IMPORTANT]
+> 📢 **Official Documentation Moved**: The official, version-dependent documentation for MyHOME is now hosted at **[https://openwebnet-ha.github.io/MyHOME/](https://openwebnet-ha.github.io/MyHOME/)**.
+> 
+> The new documentation platform features multi-version switching (`stable` / `latest`), instant full-text search, dark/light themes, and permanent links.
+
 Welcome to the community documentation for the **MyHOME for Home Assistant** integration!
 
 This integration connects your BTicino / Legrand MyHOME bus and OpenWebNet gateway (such as **F454**, **MH200**, **MH201**, **MH202**, **MyHomeServer1**, **F461**, or **Legrand 3578 USB**) directly to Home Assistant.
