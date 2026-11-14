@@ -1,26 +1,8 @@
-The configuration is largely the same as lights, except here they cannot be dimmable, and you can specify the `class` if you wish to distinguish between `outlet` and `switch`.
+# Switches & Relays Configuration (Moved)
 
-# Configuration example
+> [!WARNING]
+> **This GitHub Wiki is deprecated.** Official documentation is now maintained at **[https://openwebnet-ha.github.io/MyHOME/](https://openwebnet-ha.github.io/MyHOME/)**.
 
-```yaml
-  switch:
-    bed_heater:
-      where: '0211'
-      name: Mattress heating pad
-      class: outlet
-      manufacturer: BTicino
-      model: F411U2
-    door_bell:
-      where: '0515'
-      interface: '02'
-      name: Doorbell
-      class: switch
-      manufacturer: BTicino
-      model: 3476
-    hvac_relay_1:
-      where: '08'
-      name: HVAC relay 1
-      class: switch
-      manufacturer: Arnould
-      model: 64391
-```
+- 📖 **[Read "Switches & Relays Configuration" in the MyHOME User Manual](https://openwebnet-ha.github.io/MyHOME/latest/configuration/switches/)**
+- 📦 **[Legacy v0.9.4 Archive Page](https://openwebnet-ha.github.io/MyHOME/0.9.4/configuration/switches/)**
+- 🏠 **[MyHOME Documentation Home](https://openwebnet-ha.github.io/MyHOME/)**
